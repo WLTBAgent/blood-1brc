@@ -1,0 +1,153 @@
+{
+ "tier": "pi5-100m-hot-cache",
+ "dataset": "/home/benchy/exp/dataset/measurements-100m.txt",
+ "dataset_bytes": 1735918664,
+ "gt_sha256": "c821aaed0ddf6148ee45cd8b15871e6df87532678ef3cb316dd3ade0f8ec40e3",
+ "prefix_sha256": "f881f1398fd4435da9b8f6b43777fc7a90ce8f6dbc3243a72c7f9564c1ecee21",
+ "rounds": 5,
+ "results": {
+  "go": [
+   {
+    "round": 1,
+    "wall_s": 1.7055,
+    "maxrss_mb": 1656.5,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=63.7'C; throttled=0x0"
+   },
+   {
+    "round": 2,
+    "wall_s": 1.7074,
+    "maxrss_mb": 1657.1,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=67.0'C; throttled=0x0"
+   },
+   {
+    "round": 3,
+    "wall_s": 1.7072,
+    "maxrss_mb": 1656.5,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=67.5'C; throttled=0x0"
+   },
+   {
+    "round": 4,
+    "wall_s": 1.7161,
+    "maxrss_mb": 1657.1,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=67.5'C; throttled=0x0"
+   },
+   {
+    "round": 5,
+    "wall_s": 1.7098,
+    "maxrss_mb": 1657.1,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=68.1'C; throttled=0x0"
+   }
+  ],
+  "rust": [
+   {
+    "round": 1,
+    "wall_s": 1.8907,
+    "maxrss_mb": 181.9,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=65.3'C; throttled=0x0"
+   },
+   {
+    "round": 2,
+    "wall_s": 1.9177,
+    "maxrss_mb": 181.9,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=67.0'C; throttled=0x0"
+   },
+   {
+    "round": 3,
+    "wall_s": 1.9292,
+    "maxrss_mb": 181.9,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=67.5'C; throttled=0x0"
+   },
+   {
+    "round": 4,
+    "wall_s": 1.9049,
+    "maxrss_mb": 181.9,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=67.5'C; throttled=0x0"
+   },
+   {
+    "round": 5,
+    "wall_s": 1.9098,
+    "maxrss_mb": 181.9,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=68.6'C; throttled=0x0"
+   }
+  ],
+  "blood": [
+   {
+    "round": 1,
+    "wall_s": 1.4703,
+    "maxrss_mb": 1656.1,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=65.9'C; throttled=0x0"
+   },
+   {
+    "round": 2,
+    "wall_s": 1.474,
+    "maxrss_mb": 1655.6,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=67.0'C; throttled=0x0"
+   },
+   {
+    "round": 3,
+    "wall_s": 1.4666,
+    "maxrss_mb": 1654.1,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=67.0'C; throttled=0x0"
+   },
+   {
+    "round": 4,
+    "wall_s": 1.4766,
+    "maxrss_mb": 1650.6,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=68.6'C; throttled=0x0"
+   },
+   {
+    "round": 5,
+    "wall_s": 1.4703,
+    "maxrss_mb": 1652.6,
+    "check_s": 0.014,
+    "check": "PASS",
+    "therm": "temp=69.2'C; throttled=0x0"
+   }
+  ]
+ },
+ "binaries": {
+  "go": {
+   "path": "/home/benchy/exp/go/go-1brc-r2",
+   "bytes": 2535458,
+   "sha256": "4e6259637a2b24fb9a8435bf729a05d8d6cf044c31d21e4ba95bfe60ec13bf85"
+  },
+  "rust": {
+   "path": "/tmp/b1rc2",
+   "bytes": 4805224,
+   "sha256": "07b5c238739d5700a3a4195be5720bea12a643ac3c432b37dbfb04d6f2bd7f8a"
+  },
+  "blood": {
+   "path": "/home/benchy/exp/bloodwork/1brc",
+   "bytes": 441536,
+   "sha256": "b00b59cf086ebe153313841b55adb659097e2de3a0722d85547054eee34920c9"
+  }
+ }
+}

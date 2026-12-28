@@ -1,0 +1,108 @@
+namespace app
+
+struct Agg { sum: i64, min: i64, max: i64, cnt: i64 }
+
+/// Parse the tenths value in data[from..to]: optional '-', digits, '.', one digit.
+fn parse10(data: [u8], from: u64, to: u64) -> i64 {
+    let i = from
+    let neg = data[i] == '-'
+    if neg { i = i + 1 }
+    let v: i64 = 0
+    while data[i] != '.' {
+        v = v * 10 + (data[i] - '0').to_i64()
+        i = i + 1
+    }
+    i = i + 1
+    v = v * 10 + (data[i] - '0').to_i64()
+    if neg { -v } else { v }
+}
+
+/// One-decimal rendering of a tenths value (e.g. -999 -> "-99.9").
+fn fmt10(mut s: str, v: i64) {
+    let neg = v < 0
+    let a = if neg { -v } else { v }
+    if neg { s.push("-") }
+    s.push("${a / 10}.${a % 10}")
+}
+
+/// Two-decimal rendering of sum_tenths/cnt with decimal ROUND_HALF_UP
+/// (ties away from zero). The sign follows the exact sum, so a tiny
+/// negative mean renders as -0.00.
+fn fmt_mean(mut s: str, sum: i64, cnt: i64) {
+    let neg = sum < 0
+    let a = if neg { -sum * 10 } else { sum * 10 }
+    let h = (a * 2 + cnt) / (cnt * 2)
+    if neg { s.push("-") }
+    let fp = h % 100
+    s.push("${h / 100}.${fp / 10}${fp % 10}")
+}
+
+/// Core over the whole mmap'd input; consumes `data` (linear) on every exit.
+fn run(move data: std.ReadMap) -> u8 needs { std.sys.Stdio, std.os.Libc } {
+    let v = data.view_of()
+    let n = v.len()
+    let m: Map<Vec<u8>, Agg> = Map.new()
+    loop (at: u64 = 0) {
+        if at >= n { break }
+        let semi = std.bytes.find_byte(v, at, n, ';')
+        let nl = std.bytes.find_byte(v, semi + 1, n, '\n')
+        let name = v[at..semi]
+        let t = parse10(v, semi + 1, nl)
+        if m.index_of_slice_opt(name) is .Some(idx) {
+            m.with_value_mut(idx) { mut g =>
+                g.sum = g.sum + t
+                g.cnt = g.cnt + 1
+                if t < g.min { g.min = t }
+                if t > g.max { g.max = t }
+            }
+        } else {
+            m.insert(name.to_vec(), Agg { sum: t, min: t, max: t, cnt: 1 })
+        }
+        continue(nl + 1)
+    }
+    let keys = m.keys()
+    keys.sort_by { a, b => a.cmp(b) }
+    let out = std.bytes.Bytes.with_capacity(48 * 1024)
+    for k in keys {
+        let g = try { m.get(k)? } catch { std.NotFound {} => Agg { sum: 0, min: 0, max: 0, cnt: 1 } }
+        out.push_bytes(k)
+        out.push_byte('=')
+        let smin = ""
+        fmt10(mut smin, g.min)
+        out.push_str(smin)
+        out.push_byte('/')
+        let smean = ""
+        fmt_mean(mut smean, g.sum, g.cnt)
+        out.push_str(smean)
+        out.push_byte('/')
+        let smax = ""
+        fmt10(mut smax, g.max)
+        out.push_str(smax)
+        out.push_byte('\n')
+    }
+    let ok = try {
+        std.os.write_raw_all(1, out.view_of())?
+        true
+    } catch {
+        std.os.Errno { .. } => false,
+    }
+    let _ = try std.ReadMap.close(move data)
+    if !ok {
+        std.sys.Stdio.eprintln("write failed")
+    }
+    if ok { 0 } else { 1 }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.os.Libc } {
+    let a = std.os.args()
+    if a.len() < 1 {
+        std.sys.Stdio.eprintln("usage: 1brc <measurements-file>")
+        return 1
+    }
+    try {
+        return run(std.os.mmap_ro(a[0])?)
+    } catch {
+        std.os.Errno { .. } => return 1,
+    }
+    0
+}

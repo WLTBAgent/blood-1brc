@@ -1,0 +1,71 @@
+{
+ "arch": "aarch64",
+ "host": "ip-172-31-51-28",
+ "cpu": "Neoverse-V1",
+ "nproc": "8",
+ "runs": {
+  "go": [
+   {
+    "run": "1",
+    "elapsed_s": 131.83,
+    "max_rss_kb": 15464756
+   },
+   {
+    "run": "2",
+    "elapsed_s": 131.83,
+    "max_rss_kb": 15442376
+   },
+   {
+    "run": "3",
+    "elapsed_s": 132.48,
+    "max_rss_kb": 15412652
+   }
+  ],
+  "rust": [
+   {
+    "run": "1",
+    "elapsed_s": 131.66,
+    "max_rss_kb": 34760
+   },
+   {
+    "run": "2",
+    "elapsed_s": 131.66,
+    "max_rss_kb": 34740
+   },
+   {
+    "run": "3",
+    "elapsed_s": 131.66,
+    "max_rss_kb": 34948
+   }
+  ],
+  "blood": [
+   {
+    "run": "1",
+    "elapsed_s": 131.64,
+    "max_rss_kb": 15537256
+   },
+   {
+    "run": "2",
+    "elapsed_s": 131.72,
+    "max_rss_kb": 15548952
+   },
+   {
+    "run": "3",
+    "elapsed_s": 131.68,
+    "max_rss_kb": 15541332
+   }
+  ]
+ },
+ "build_times_s": {
+  "go": 2.84,
+  "rust": 0.43,
+  "blood-check": 0.29,
+  "blood-build": 2.98
+ },
+ "tools": [
+  "go version go1.27.5 linux/arm64",
+  "rustc 1.101.0 (4fe83d837 2026-12-22)",
+  "blood 0.0.25 (#39b35b9a, store vintage #e480e909)",
+  "Debian clang version 19.1.7 (3+b1)"
+ ]
+}
